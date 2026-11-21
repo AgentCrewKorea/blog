@@ -6,3 +6,10 @@
 .tag{flex:0 0 auto;border:1px solid #dedee4;background:#fff;border-radius:999px;padding:7px 15px;font:600 13px 'DM Sans','Noto Sans KR',sans-serif;color:#5e6065;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
 .tag:hover{border-color:var(--brand);color:var(--brand-text)}
 .tag.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.hero-sub{margin:0;color:#8b8d94;font-size:14px;line-height:1.7}
+.hero-link{color:var(--brand-text);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.hero-link:hover{color:var(--brand)}
+.empty-state{padding:70px 0;text-align:center;color:#a1a2a8;font-size:14px;line-height:1.9}
+.about-body{max-width:560px;color:#5e6065;font-size:14px;line-height:1.9}
+.about-body p{margin:0 0 14px}
+[data-panel][hidden]{display:none}

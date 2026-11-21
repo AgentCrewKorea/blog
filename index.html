@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
-    <meta name="description" content="Agent Crew의 제품과 개발 이야기를 기록합니다." />
+    <meta name="description" content="사람과 에이전트가 함께 더 가치있는 일을 하도록 — 에이전트와 함께 일하며 배운 것들을 남기는 팀 블로그입니다." />
     <title>Agent Crew Blog</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,9 +18,9 @@
         <span>agent<span class="brand-accent">crew</span></span>
       </a>
       <nav class="desktop-nav" aria-label="주 메뉴">
-        <a class="active" href="#latest">Latest</a>
-        <a href="#tag-bar">Tags</a>
-        <a href="#about">About</a>
+        <a class="active" href="#view-posts" data-view="posts">게시글</a>
+        <a href="#view-series" data-view="series">시리즈</a>
+        <a href="#view-about" data-view="about">소개</a>
       </nav>
       <div class="top-actions">
         <button class="icon-button" aria-label="검색 열기">
@@ -33,7 +33,8 @@
     <main class="page-shell">
       <section class="hero" id="about">
         <div class="hero-copy">
-          <h1>사람과 에이전트가 함께<br />더 좋은 일을 하도록<br /><em>우리가 만드는 것</em></h1>
+          <h1>사람과 에이전트가 <em>함께</em><br />더 <em>가치</em>있는 일을 하도록</h1>
+          <p class="hero-sub">에이전트와 함께 일하며 배운 것들을 남기는 팀 블로그입니다. <a class="hero-link" href="#view-posts" data-view="posts">우리가 만든 것들 <span aria-hidden="true">↗</span></a></p>
           <div class="tag-bar" id="tag-bar" role="navigation" aria-label="태그 필터">
             <button class="tag active" data-tag="">#전체</button>
             <button class="tag" data-tag="에이전트">#에이전트</button>
@@ -52,7 +53,7 @@
       </section>
 
       <div class="content-grid">
-        <div class="feed-column">
+        <div class="feed-column" id="view-posts" data-panel="posts">
           <div class="section-heading" id="latest">
             <div><span class="heading-kicker">STORIES</span><h2>최근 글</h2></div>
             <a class="view-all" href="#latest">모두 보기 <span>↗</span></a>
@@ -83,6 +84,19 @@
             </article>
           </div>
         </div>
+
+        <section class="feed-column" id="view-series" data-panel="series" hidden>
+          <div class="section-heading"><div><span class="heading-kicker">SERIES</span><h2>시리즈</h2></div></div>
+          <div class="empty-state"><p>아직 공개된 시리즈가 없습니다.<br />첫 시리즈를 준비하고 있습니다.</p></div>
+        </section>
+
+        <section class="feed-column" id="view-about" data-panel="about" hidden>
+          <div class="section-heading"><div><span class="heading-kicker">ABOUT</span><h2>소개</h2></div></div>
+          <div class="about-body">
+            <p>Agent Crew는 사람과 에이전트가 함께 더 가치있는 일을 하도록 제품과 도구를 만듭니다.</p>
+            <p>이 블로그에는 에이전트와 함께 일하며 배운 것들을 기록합니다. 우리가 만든 것들의 이야기와 그 뒤에 있는 생각을 남깁니다.</p>
+          </div>
+        </section>
       </div>
     </main>
     <footer><span>© 2024 Agent Crew</span><div><a href="#about">About</a><a href="mailto:hello@agentcrew.kr">Contact</a></div></footer>
@@ -90,6 +104,18 @@
       (function () {
         var bar = document.getElementById('tag-bar');
         var posts = Array.prototype.slice.call(document.querySelectorAll('.feed-column article[data-tags]'));
+        var viewLinks = Array.prototype.slice.call(document.querySelectorAll('a[data-view]'));
+        var panels = Array.prototype.slice.call(document.querySelectorAll('[data-panel]'));
+        function showView(name) {
+          viewLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-view') === name); });
+          panels.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== name; });
+        }
+        viewLinks.forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            showView(a.getAttribute('data-view'));
+          });
+        });
         bar.addEventListener('click', function (e) {
           var btn = e.target.closest('.tag');
           if (!btn) return;
