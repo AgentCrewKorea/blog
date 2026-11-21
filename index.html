@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=post-byline-6" />
+    <link rel="stylesheet" href="styles.css?v=post-feed-7" />
   </head>
   <body>
     <header class="topbar">
@@ -57,10 +57,6 @@
 
       <div class="content-grid">
         <div class="feed-column" id="view-posts" data-panel="posts">
-          <div class="section-heading" id="latest">
-            <h2>최근 글</h2>
-          </div>
-
           <article class="post-preview" data-tags="에이전트,AI">
             <div aria-hidden="true" class="post-visual visual-lilac"><span class="visual-tag">AGENT SYSTEMS</span><div class="visual-lines"><b></b><b></b><b></b></div><span class="visual-symbol">✳</span></div>
             <div class="post-content">
@@ -98,15 +94,11 @@
         </div>
 
         <section class="feed-column" id="view-series" data-panel="series" hidden>
-          <div class="section-heading"><div><span class="heading-kicker">SERIES</span><h2>시리즈</h2></div></div>
-          <div class="empty-state"><p>아직 공개된 시리즈가 없습니다.<br />첫 시리즈를 준비하고 있습니다.</p></div>
+          <p class="empty-state">시리즈가 없습니다.</p>
         </section>
 
         <section class="feed-column" id="view-about" data-panel="about" hidden>
-          <div class="section-heading"><div><span class="heading-kicker">ABOUT</span><h2>소개</h2></div></div>
-          <div class="about-body">
-            <p>에이전트와 함께 일하며 배운 것들을 기록합니다.</p>
-          </div>
+          <p class="empty-state">소개가 없습니다.</p>
         </section>
       </div>
     </main>
