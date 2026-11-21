@@ -7,8 +7,7 @@
 .tag:hover{border-color:var(--brand);color:var(--brand-text)}
 .tag.active{background:var(--brand);border-color:var(--brand);color:#fff}
 .hero-sub{margin:0;color:#777980;font-size:12px;line-height:1.75}
-.hero-link{color:var(--brand-text);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.hero-link:hover{color:var(--brand)}
+.hero-sub + .hero-sub{margin-top:1em}
 .empty-state{padding:70px 0;text-align:center;color:#a1a2a8;font-size:14px;line-height:1.9}
 .about-body{max-width:560px;color:#5e6065;font-size:14px;line-height:1.9}
 .about-body p{margin:0 0 14px}
