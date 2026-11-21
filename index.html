@@ -9,31 +9,26 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=7b2f454a1533" />
+    <link rel="stylesheet" href="styles.css?v=2674d9980395" />
   </head>
   <body>
     <header class="topbar">
       <a class="brand" href="/blog" aria-label="Agent Crew 블로그 홈">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
         <span>agent<span class="brand-accent">crew</span></span>
+        <span class="brand-badge">팀블로그</span>
       </a>
-      <nav class="desktop-nav" aria-label="주 메뉴">
-        <a class="active" href="#view-posts" data-view="posts">게시글</a>
-        <a href="#view-series" data-view="series">시리즈</a>
-        <a href="#view-about" data-view="about">소개</a>
-      </nav>
       <div class="top-actions">
         <button class="icon-button" aria-label="검색 열기">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 5 5"></path></svg>
         </button>
-        <button class="menu-button" aria-label="메뉴 열기"><span></span><span></span></button>
+        <button class="login-button" type="button">로그인</button>
       </div>
     </header>
 
     <main class="page-shell">
       <section class="hero" id="about">
         <div class="hero-copy">
-          <p class="eyebrow"><span></span> 에이전트 크루 팀블로그</p>
           <p class="hero-sub">사람과 에이전트가 함께<br />더 좋은 일을 하도록. <a class="hero-link" href="#view-posts" data-view="posts">우리가 만드는 것들 <span aria-hidden="true">↗</span></a></p>
           <div class="tag-bar" id="tag-bar" role="navigation" aria-label="태그 필터">
             <button class="tag active" data-tag="">#전체</button>
@@ -45,6 +40,11 @@
             <button class="tag" data-tag="디자인">#디자인</button>
             <button class="tag" data-tag="UX">#UX</button>
           </div>
+          <nav class="view-tabs" aria-label="콘텐츠 분류">
+            <a class="active" href="#view-posts" data-view="posts">글</a>
+            <a href="#view-series" data-view="series">시리즈</a>
+            <a href="#view-about" data-view="about">소개</a>
+          </nav>
         </div>
         <div class="hero-shape" aria-hidden="true">
           <div class="orb orb-one"></div><div class="orb orb-two"></div><div class="orb orb-three"></div>
