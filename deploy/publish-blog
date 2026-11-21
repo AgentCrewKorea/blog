@@ -1,0 +1,29 @@
+#!/bin/bash
+set -euo pipefail
+umask 022
+
+repo=$1
+branch=$2
+destination=$3
+revision=$(git -C "$repo" rev-parse --verify "refs/heads/$branch^{commit}")
+
+if [[ -f "$destination/current/.revision" ]] &&
+   [[ $(cat "$destination/current/.revision") == "$revision" ]]; then
+    exit 0
+fi
+
+release=$(mktemp -d "$destination/release.XXXXXXXX")
+trap 'rm -rf -- "$release"' EXIT
+for file in index.html styles.css; do
+    git -C "$repo" show "$revision:$file" > "$release/$file"
+    test -s "$release/$file"
+done
+printf '%s\n' "$revision" > "$release/.revision"
+chmod 755 "$release"
+
+next="$release/current"
+ln -s "$(basename "$release")" "$next"
+# Ownership passes to the live site when the symlink moves into place.
+trap '' HUP INT TERM
+mv -Tf -- "$next" "$destination/current"
+trap - EXIT HUP INT TERM

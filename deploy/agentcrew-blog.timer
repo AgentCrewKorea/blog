@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for new Agent Crew blog commits
+
+[Timer]
+OnBootSec=15s
+OnUnitInactiveSec=30s
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target
