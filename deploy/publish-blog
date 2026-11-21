@@ -3,22 +3,19 @@ set -euo pipefail
 umask 022
 
 repo=$1
-branch=$2
-destination=$3
-revision=$(git -C "$repo" rev-parse --verify "refs/heads/$branch^{commit}")
-
-if [[ -f "$destination/current/.revision" ]] &&
-   [[ $(cat "$destination/current/.revision") == "$revision" ]]; then
-    exit 0
-fi
+destination=$2
 
 release=$(mktemp -d "$destination/release.XXXXXXXX")
 trap 'rm -rf -- "$release"' EXIT
 for file in index.html styles.css; do
-    git -C "$repo" show "$revision:$file" > "$release/$file"
+    cat -- "$repo/$file" > "$release/$file"
     test -s "$release/$file"
 done
-printf '%s\n' "$revision" > "$release/.revision"
+
+if cmp -s "$release/index.html" "$destination/current/index.html" &&
+   cmp -s "$release/styles.css" "$destination/current/styles.css"; then
+    exit 0
+fi
 chmod 755 "$release"
 
 next="$release/current"

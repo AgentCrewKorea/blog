@@ -1,5 +1,5 @@
 [Unit]
-Description=Check for new Agent Crew blog commits
+Description=Check for changes to the Agent Crew blog files
 
 [Timer]
 OnBootSec=15s
