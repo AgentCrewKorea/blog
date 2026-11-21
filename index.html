@@ -9,19 +9,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=b39803771f9b" />
+    <link rel="stylesheet" href="styles.css?v=post-search" />
   </head>
   <body>
     <header class="topbar">
       <a class="brand" href="/blog" aria-label="Agent Crew 블로그 홈">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
         <span>agent<span class="brand-accent">crew</span></span>
-        <span class="brand-badge">팀블로그</span>
       </a>
       <div class="top-actions">
-        <button class="icon-button" aria-label="검색 열기">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 5 5"></path></svg>
-        </button>
         <button class="login-button" type="button">로그인</button>
       </div>
     </header>
@@ -50,6 +46,11 @@
         </div>
       </section>
 
+      <form class="post-search" role="search" aria-label="블로그 글 검색">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 5 5"></path></svg>
+        <input id="post-search" type="search" aria-label="검색어" placeholder="검색어를 입력하세요" aria-controls="view-posts" />
+      </form>
+
       <div class="content-grid">
         <div class="feed-column" id="view-posts" data-panel="posts">
           <div class="section-heading" id="latest">
@@ -61,7 +62,7 @@
             <div class="post-visual visual-lilac"><span class="visual-tag">AGENT SYSTEMS</span><div class="visual-lines"><b></b><b></b><b></b></div><span class="visual-symbol">✳</span></div>
             <div class="post-content">
               <div class="post-meta"><span>2024. 11. 18</span><span class="dot"></span><span>8 min read</span></div>
-              <h3>에이전트는 어떻게<br />팀의 동료가 되는가</h3>
+              <h3>에이전트는 어떻게<br /> 팀의 동료가 되는가</h3>
               <p>명령을 수행하는 도구에서 맥락을 이해하고 먼저 움직이는 동료까지. 우리가 에이전트를 설계하며 발견한 세 가지 원칙.</p>
               <div class="post-footer"><span class="author-avatar">AC</span><span>Agent Crew</span><span class="spacer"></span><span class="comment">♡ 24</span></div>
             </div>
@@ -81,6 +82,7 @@
               <div class="post-row-copy"><div class="post-meta"><span>DESIGN</span><span class="dot"></span><span>2024. 10. 29</span></div><h3>인터페이스에 ‘기다림’을 디자인하는 일</h3><p>생성형 AI의 불확실성을 신뢰로 바꾸는 디테일</p><div class="row-author"><span class="author-avatar small pink">MH</span> 민희 · 6 min read</div></div>
             </article>
           </div>
+          <p class="empty-state" id="no-posts" role="status" hidden>조건에 맞는 글이 없습니다.</p>
         </div>
 
         <section class="feed-column" id="view-series" data-panel="series" hidden>
@@ -104,10 +106,37 @@
         var posts = Array.prototype.slice.call(document.querySelectorAll('.feed-column article[data-tags]'));
         var viewLinks = Array.prototype.slice.call(document.querySelectorAll('a[data-view]'));
         var panels = Array.prototype.slice.call(document.querySelectorAll('[data-panel]'));
+        var search = document.getElementById('post-search');
+        var noPosts = document.getElementById('no-posts');
+        var tag = '';
         function showView(name) {
           viewLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-view') === name); });
           panels.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== name; });
         }
+        function filterPosts() {
+          var query = search.value.trim().toLowerCase();
+          var hasMatches = false;
+          posts.forEach(function (post) {
+            var tags = post.getAttribute('data-tags').split(',');
+            var copy = post.querySelector('.post-content, .post-row-copy');
+            var title = copy.querySelector('h3').textContent.replace(/\s+/g, ' ');
+            var summary = copy.querySelector('p').textContent;
+            var searchable = [title, summary, tags.join(' ')].join(' ').toLowerCase();
+            var matches = (!tag || tags.indexOf(tag) !== -1) && searchable.indexOf(query) !== -1;
+            post.hidden = !matches;
+            hasMatches = hasMatches || matches;
+          });
+          noPosts.hidden = hasMatches;
+        }
+        search.addEventListener('input', function () {
+          showView('posts');
+          filterPosts();
+        });
+        search.form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          showView('posts');
+          filterPosts();
+        });
         viewLinks.forEach(function (a) {
           a.addEventListener('click', function (e) {
             e.preventDefault();
@@ -119,11 +148,8 @@
           if (!btn) return;
           Array.prototype.forEach.call(bar.querySelectorAll('.tag'), function (t) { t.classList.remove('active'); });
           btn.classList.add('active');
-          var tag = btn.getAttribute('data-tag');
-          posts.forEach(function (p) {
-            var tags = (p.getAttribute('data-tags') || '').split(',');
-            p.style.display = (!tag || tags.indexOf(tag) !== -1) ? '' : 'none';
-          });
+          tag = btn.getAttribute('data-tag');
+          filterPosts();
         });
       })();
     </script>
