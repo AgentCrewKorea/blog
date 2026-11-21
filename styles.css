@@ -6,11 +6,7 @@
 .tag{flex:0 0 auto;border:1px solid #dedee4;background:#fff;border-radius:999px;padding:7px 15px;font:600 13px 'DM Sans','Noto Sans KR',sans-serif;color:#5e6065;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
 .tag:hover{border-color:var(--brand);color:var(--brand-text)}
 .tag.active{background:var(--brand);border-color:var(--brand);color:#fff}
-.hero-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.eyebrow{display:flex;align-items:center;gap:8px;margin:0;font:700 11px 'DM Sans','Noto Sans KR',sans-serif;letter-spacing:1.8px;color:var(--brand-text)}
-.eyebrow::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--brand)}
-.hero-link{color:var(--brand-text);font-size:12px;font-weight:600;text-align:right;text-decoration:underline;text-underline-offset:3px}
-.hero-link:hover{color:var(--brand)}
+.hero-title{margin:0 0 16px;font-size:1.5rem;font-weight:700;line-height:1.4}
 .hero-sub{margin:0;color:#777980;font-size:12px;line-height:1.75}
 .hero-sub + .hero-sub{margin-top:1em}
 .empty-state{padding:70px 0;text-align:center;color:#a1a2a8;font-size:14px;line-height:1.9}
