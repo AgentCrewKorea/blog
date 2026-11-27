@@ -202,3 +202,4 @@
 .guestbook-entry .guestbook-msg{display:inline}
 .guestbook-entry time{color:#a1a2a8;font-size:.78rem;margin-left:8px;white-space:nowrap}
 .guestbook-howto{display:none}
+.article-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.article-tags span{border:1px solid #dedee4;border-radius:999px;padding:3px 10px;font:600 12px 'DM Sans','Noto Sans KR',sans-serif;color:#5e6065}.article-foot{flex-wrap:wrap;gap:12px}
