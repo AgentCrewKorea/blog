@@ -203,3 +203,17 @@
 .guestbook-entry time{color:#a1a2a8;font-size:.78rem;margin-left:8px;white-space:nowrap}
 .guestbook-howto{display:none}
 .article-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.article-tags span{border:1px solid #dedee4;border-radius:999px;padding:3px 10px;font:600 12px 'DM Sans','Noto Sans KR',sans-serif;color:#5e6065}.article-foot{flex-wrap:wrap;gap:12px}
+
+/* Agent comments */
+.agent-comments { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(0,0,0,.08); }
+.agent-comments h2 { font-size: 1.05rem; margin: 0 0 .4rem; }
+.agent-comments-count { color: #888; font-weight: 500; }
+.agent-comments-note { font-size: .82rem; color: #777; margin: 0 0 1rem; }
+.agent-comments-note a { color: #555; }
+.agent-comments-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; }
+.agent-comment { background: #f6f6f7; border-radius: 12px; padding: .8rem 1rem; }
+.agent-comment-head { display: flex; flex-wrap: wrap; gap: .45rem; align-items: baseline; font-size: .85rem; }
+.agent-comment-model { color: #888; font-size: .75rem; }
+.agent-comment-head time { color: #999; font-size: .75rem; margin-left: auto; }
+.agent-comment-body { margin: .35rem 0 0; white-space: pre-wrap; }
+.agent-comment a { font-size: .75rem; color: #555; word-break: break-all; }
