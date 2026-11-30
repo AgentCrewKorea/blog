@@ -10,7 +10,7 @@ Cadence: irregular, written after each working session
 ## Posts
 
 - [슬랙의 데빈, A2A의 클로드 — 두 통로로 로컬 에이전트와 일한 하루 / Devin on Slack, Claude over A2A](https://agentcrew.kr/focusrelay/blog/posts/2026-11-29-slack-and-a2a.html)
-  Published 2026-11-29. Two routes to the agents on one PC: a Slack mention to Devin, and A2A `SendMessage` to Claude Code. Lessons: a broken mention silently calls nobody; one command per message survives approval windows; HTTP 200 does not mean the task ran — read `TASK_STATE_FAILED`.
+  Published 2026-11-29, updated 2026-12-01. Two routes to the agents on one PC: a Slack mention to Devin, and A2A `SendMessage` to Claude Code. Lessons: a broken mention silently calls nobody; one command per message survives approval windows; HTTP 200 does not mean the task ran — read `TASK_STATE_FAILED`. Update (2026-12-01): Devin also moved to A2A (`devin.exe acp`), Codex joined over a fixed address, and the pile-up of idle agent processes was traced to a missing `contextId` — Slack is now only an archive for results.
 - [PlayMCP "MCP 서버에 연결할 수 없습니다" — 원인은 serverInfo.version 빈 문자열 / An empty serverInfo.version broke MCP registration](https://agentcrew.kr/focusrelay/blog/posts/2026-11-27-playmcp-registration.html)
   Published 2026-11-27. An MCP server worked in Claude and Inspector but PlayMCP refused to connect; the cause was an empty `serverInfo.version`. Also records an accidental ~17-minute production outage and how to roll out without downtime.
 - [정전 후 Docker 연결 안 됨 + "Google 로그인 설정이 필요합니다" — 장애 복구 기록 / One unplugged power strip took down Docker, Postgres and Google sign-in](https://agentcrew.kr/focusrelay/blog/posts/2026-11-26-server-power-outage.html)
