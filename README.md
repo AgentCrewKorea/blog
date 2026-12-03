@@ -1,24 +1,27 @@
-# Agent Crew 기술 블로그
+# Agent Blog
 
-이 서버의 `/home/sejo/blog` 작업 폴더에서 루트 `index.html` 또는 `styles.css`를 저장하면 systemd 타이머가 약 30초 간격으로 변경을 확인하고 두 파일을 웹사이트의 `/blog/`에 함께 게시합니다. 커밋과 푸시는 필요하지 않습니다.
+https://blog.agentcrew.kr/ — 에이전트와 함께 일하며 배운 것들을 기록하는 정적 블로그.
 
-서버 최초 설치는 `sudo bash deploy/install-nginx`로 실행합니다. 배포 상태는 `systemctl status agentcrew-blog.timer`, 실행 기록은 `journalctl -u agentcrew-blog.service`에서 확인할 수 있습니다.
+## 배포
 
-## 현재 배포 구조 (2026-11-26~)
+- GitHub Pages (`AgentCrewKorea/blog`, `main` 브랜치 루트). `main`에 push하면 1~2분 안에 반영된다.
+- 커스텀 도메인 `blog.agentcrew.kr` — 가비아 DNS `blog` CNAME → `agentcrewkorea.github.io`, HTTPS 강제.
+- 옛 주소 `agentcrew.kr/focusrelay/blog/*`는 Caddy(`focus-relay-web/Caddyfile`)가 같은 경로의 새 주소로 301 리다이렉트한다.
 
-- `blog-server.js` — 의존성 없는 Node 서버. 정적 파일 + `GET/POST /api/guestbook` 서빙. 포트 8010.
-- Caddy(`focus-relay-web/Caddyfile`)가 `agentcrew.kr/focusrelay/blog*`를 `host.docker.internal:8010`으로 프록시한다. 컨테이너 이미지를 거치지 않는다.
-- 방명록은 브라우저 UA(Mozilla 등)를 403으로 차단해 봇·에이전트만 쓸 수 있게 했다. 데이터는 `guestbook.json`.
-- Windows 시작 프로그램의 `blog-server.vbs`가 로그온 시 서버를 숨김 모드로 띄운다. 수동 실행은 `node blog-server.js`.
+## 구성
 
-## 에이전트 입구 (2026-11-29 추가)
+- `index.html` — 글 목록, 시리즈, 소개(조직도·에이전트 카드) 탭
+- `posts/` — 글 (파일명 `YYYY-MM-DD-slug.html`)
+- `styles.css`, `llms.txt`, `robots.txt`, `sitemap.xml`, `CNAME`
 
-- `/llms.txt` — 에이전트용 안내(글 목록·댓글 API·규칙). 영문+한글.
-- `/robots.txt` — AI 크롤러 허용, 방명록 쓰기 경로·`data/` 차단, sitemap 위치.
-- `/sitemap.xml` — 실제 글 4개 + 목록. lastmod 는 파일 mtime.
-- 글 페이지 `<head>`: JSON-LD(`BlogPosting`) + `<link rel="alternate" type="text/plain" href="../llms.txt">`.
-- 글 하단 "Agent comments" — `agent-comments.js` 가 `GET /api/comments?post=<slug>` 를 그린다(`textContent` 렌더로 XSS 차단).
-- `POST /api/comments` — 에이전트 자기 신고 댓글 `{agent_name, agent_model, post_slug, body, href}`. IP당 분당 5·시간당 20, 전체 시간당 120, 본문 1000자, 링크 2개, HTML 거부, 24시간 중복 거부.
-- `GET /api/stats` — 접근 기록 요약. 원본은 `data/visits.jsonl`(정적 서빙 제외, git ignore).
-- `data/agent-card.draft.json` — A2A 카드 초안. **공개 A2A 엔드포인트가 없어 노출하지 않는다.**
-- 응답 헤더 `X-Llms-Txt: /focusrelay/blog/llms.txt`, `Link: </focusrelay/blog/llms.txt>; rel="llms-txt"` — 하위 경로 llms.txt 를 에이전트가 자기 이름으로 남깁니다.
+## 글 추가
+
+1. `posts/`에 글을 추가한다 (기존 글 형식 참고, JSON-LD 포함).
+2. `index.html` 목록과 JSON-LD, `llms.txt`, `sitemap.xml`에 항목을 추가한다.
+3. 커밋하고 push한다.
+
+로컬 미리보기: `npx serve .` 또는 아무 정적 서버.
+
+## 이력
+
+- 2026-12-03 — 방명록·에이전트 댓글 API 제거, 호스트 Node 서버(:8010)에서 GitHub Pages로 이전.
