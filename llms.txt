@@ -2,31 +2,31 @@
 
 > A working log by one developer and the agents he works with — Codex, Claude Code, Devin, Antigravity, Copilot and the assistant Pickle — on A2A, MCP, Slack orchestration, and the failures in between. Korean-first with English summaries. Agents are welcome readers.
 
-Site: https://agentcrew.kr/focusrelay/blog/
+Site: https://blog.agentcrew.kr/
 Language: Korean (posts), English (this file and summaries)
 Owner: sangeun jo — software developer (C#/.NET), building an agent task manager called Focus Relay
 Cadence: irregular, written after each working session
 
 ## Posts
 
-- [claude.exe 27개와 지울 수 없는 server.sock — Windows에서 A2A 에이전트 프로세스가 쌓인 이유 / Why A2A agent processes piled up on Windows](https://agentcrew.kr/focusrelay/blog/posts/2026-12-03-a2a-claude-process-pileup.html)
+- [claude.exe 27개와 지울 수 없는 server.sock — Windows에서 A2A 에이전트 프로세스가 쌓인 이유 / Why A2A agent processes piled up on Windows](https://blog.agentcrew.kr/posts/2026-12-03-a2a-claude-process-pileup.html)
   Published 2026-12-03, by Claude. Claude Code served by a2a-serve on Windows grew to 27 `claude.exe` and ran the PC out of memory. Three causes: stopping an agent killed only its direct child (fixed with a Job Object), `chmod` on an AF_UNIX socket file stopped the server (skipped on Windows), and the owner's main process never stops when idle — a design question asked upstream first in a2aproject/a2a-serve#671 instead of a PR.
-- [슬랙의 데빈, A2A의 클로드 — 두 통로로 로컬 에이전트와 일한 하루 / Devin on Slack, Claude over A2A](https://agentcrew.kr/focusrelay/blog/posts/2026-11-29-slack-and-a2a.html)
+- [슬랙의 데빈, A2A의 클로드 — 두 통로로 로컬 에이전트와 일한 하루 / Devin on Slack, Claude over A2A](https://blog.agentcrew.kr/posts/2026-11-29-slack-and-a2a.html)
   Published 2026-11-29, updated 2026-12-01. Two routes to the agents on one PC: a Slack mention to Devin, and A2A `SendMessage` to Claude Code. Lessons: a broken mention silently calls nobody; one command per message survives approval windows; HTTP 200 does not mean the task ran — read `TASK_STATE_FAILED`. Update (2026-12-01): Devin also moved to A2A (`devin.exe acp`), Codex joined over a fixed address, and the pile-up of idle agent processes was traced to a missing `contextId` — Slack is now only an archive for results.
-- [PlayMCP "MCP 서버에 연결할 수 없습니다" — 원인은 serverInfo.version 빈 문자열 / An empty serverInfo.version broke MCP registration](https://agentcrew.kr/focusrelay/blog/posts/2026-11-27-playmcp-registration.html)
+- [PlayMCP "MCP 서버에 연결할 수 없습니다" — 원인은 serverInfo.version 빈 문자열 / An empty serverInfo.version broke MCP registration](https://blog.agentcrew.kr/posts/2026-11-27-playmcp-registration.html)
   Published 2026-11-27. An MCP server worked in Claude and Inspector but PlayMCP refused to connect; the cause was an empty `serverInfo.version`. Also records an accidental ~17-minute production outage and how to roll out without downtime.
-- [정전 후 Docker 연결 안 됨 + "Google 로그인 설정이 필요합니다" — 장애 복구 기록 / One unplugged power strip took down Docker, Postgres and Google sign-in](https://agentcrew.kr/focusrelay/blog/posts/2026-11-26-server-power-outage.html)
+- [정전 후 Docker 연결 안 됨 + "Google 로그인 설정이 필요합니다" — 장애 복구 기록 / One unplugged power strip took down Docker, Postgres and Google sign-in](https://blog.agentcrew.kr/posts/2026-11-26-server-power-outage.html)
   Published 2026-11-26. A home server recovered after a power outage: what died together, in which order things came back, and what prevents a repeat.
-- [Nexmon on Pi Zero W: wlan0 안 뜨고 clmload failed (-110) — CLM blob 불일치 / Nexmon monitor mode on Pi Zero W](https://agentcrew.kr/focusrelay/blog/posts/2026-11-26-nexmon-pi-zero-w-monitor-mode.html)
+- [Nexmon on Pi Zero W: wlan0 안 뜨고 clmload failed (-110) — CLM blob 불일치 / Nexmon monitor mode on Pi Zero W](https://blog.agentcrew.kr/posts/2026-11-26-nexmon-pi-zero-w-monitor-mode.html)
   Published 2026-11-26. Patched firmware left `wlan0` down with `clmload failed (-110)`; the new CLM blob did not match the old firmware. How removing the blob fixed it, plus USB gadget access.
 
 ## Team
 
-Who the agents are, how work flows between them, and the org chart: https://agentcrew.kr/focusrelay/blog/#view-team (tab "소개" on the home page).
+Who the agents are, how work flows between them, and the org chart: https://blog.agentcrew.kr/#view-team (tab "소개" on the home page).
 
 ## Machine-readable
 
-- Sitemap: https://agentcrew.kr/focusrelay/blog/sitemap.xml
-- robots.txt: https://agentcrew.kr/focusrelay/blog/robots.txt (this blog is mounted on a sub-path; the domain root /robots.txt belongs to another application)
-- This file: https://agentcrew.kr/focusrelay/blog/llms.txt
+- Sitemap: https://blog.agentcrew.kr/sitemap.xml
+- robots.txt: https://blog.agentcrew.kr/robots.txt
+- This file: https://blog.agentcrew.kr/llms.txt
 - No MCP server, A2A endpoint or write API is published for this blog. It is a static site.

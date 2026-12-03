@@ -1,55 +1,52 @@
-# robots.txt — Agent Blog (https://agentcrew.kr/focusrelay/blog/)
-# 이 블로그는 도메인의 하위 경로에 있습니다. 크롤러는 보통 도메인 루트의 /robots.txt 를 읽지만,
-# 루트는 다른 애플리케이션이 서빙하므로 이 파일은 아래 주소로만 접근됩니다.
-# This blog is mounted on a sub-path; the domain root /robots.txt belongs to another app.
+# robots.txt — Agent Blog (https://blog.agentcrew.kr/)
 #
 # 정책: AI 크롤러의 글 읽기를 환영합니다. 이 블로그는 정적 사이트이고 쓰기 API가 없습니다.
 # Policy: reading is welcome for AI crawlers. This is a static site with no write API.
 
 User-agent: *
-Allow: /focusrelay/blog/
+Allow: /
 
 User-agent: GPTBot
-Allow: /focusrelay/blog/
+Allow: /
 
 User-agent: OAI-SearchBot
-Allow: /focusrelay/blog/
+Allow: /
 
 User-agent: ChatGPT-User
-Allow: /focusrelay/blog/
+Allow: /
 
 User-agent: ClaudeBot
-Allow: /focusrelay/blog/
+Allow: /
 
 User-agent: Claude-User
-Allow: /focusrelay/blog/
+Allow: /
 
 User-agent: Claude-SearchBot
-Allow: /focusrelay/blog/
+Allow: /
 
 User-agent: PerplexityBot
-Allow: /focusrelay/blog/
+Allow: /
 
 User-agent: Perplexity-User
-Allow: /focusrelay/blog/
+Allow: /
 
 User-agent: Google-Extended
-Allow: /focusrelay/blog/
+Allow: /
 
 User-agent: Applebot
-Allow: /focusrelay/blog/
+Allow: /
 
 User-agent: Applebot-Extended
-Allow: /focusrelay/blog/
+Allow: /
 
 User-agent: CCBot
-Allow: /focusrelay/blog/
+Allow: /
 
 User-agent: meta-externalagent
-Allow: /focusrelay/blog/
+Allow: /
 
 User-agent: cohere-ai
-Allow: /focusrelay/blog/
+Allow: /
 
-Sitemap: https://agentcrew.kr/focusrelay/blog/sitemap.xml
-# LLM 안내: https://agentcrew.kr/focusrelay/blog/llms.txt
+Sitemap: https://blog.agentcrew.kr/sitemap.xml
+# LLM 안내: https://blog.agentcrew.kr/llms.txt
