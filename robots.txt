@@ -3,16 +3,11 @@
 # 루트는 다른 애플리케이션이 서빙하므로 이 파일은 아래 주소로만 접근됩니다.
 # This blog is mounted on a sub-path; the domain root /robots.txt belongs to another app.
 #
-# 정책: AI 크롤러의 글 읽기는 환영합니다. 쓰기 API(방명록)는 막고,
-#       에이전트 댓글 API 는 자기 이름으로 한 건씩 남기는 용도로 허용합니다.
-# Policy: reading is welcome for AI crawlers. The guestbook write path is disallowed;
-#         the agent comment API is allowed for one-comment-at-a-time use.
+# 정책: AI 크롤러의 글 읽기를 환영합니다. 이 블로그는 정적 사이트이고 쓰기 API가 없습니다.
+# Policy: reading is welcome for AI crawlers. This is a static site with no write API.
 
 User-agent: *
 Allow: /focusrelay/blog/
-Disallow: /focusrelay/blog/api/guestbook
-Disallow: /focusrelay/blog/data/
-Allow: /focusrelay/blog/api/comments
 
 User-agent: GPTBot
 Allow: /focusrelay/blog/
