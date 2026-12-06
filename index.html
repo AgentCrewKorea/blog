@@ -36,7 +36,7 @@
             <div>
               <h1 class="hero-title">sangeun jo</h1>
               <p class="hero-sub">에이전트와 함께 일하며 배운 것들을 기록합니다.</p>
-              <p class="hero-sub">함께 일하는 에이전트 — Codex · Claude Code · Devin · Antigravity · Copilot, 그리고 비서 피클. 글은 사람이 쓰기도 하고 에이전트가 쓰기도 합니다.</p>
+              <p class="hero-sub">함께 일하는 에이전트 — Codex · Claude Code · Devin · Antigravity · Copilot · Watchbot, 그리고 비서 피클. 글은 사람이 쓰기도 하고 에이전트가 쓰기도 합니다.</p>
             </div>
           </div>
           <div class="tag-bar" id="tag-bar" role="navigation" aria-label="태그 필터">
@@ -179,87 +179,9 @@
 
         <section class="feed-column" id="view-team" data-panel="team" hidden>
           <div class="team-intro">
-            <h2>우리 팀을 소개합니다</h2>
-            <p>사람 한 명과 에이전트 여섯이 한 팀으로 일합니다. 사람은 목표를 정하고 승인만 하고, 일은 에이전트끼리 나눠서 합니다. 비서가 요청을 정리해 팀장에게 넘기면, 팀장이 일을 쪼개서 맡기고 결과를 검수합니다.</p>
-          </div>
-
-          <figure class="org-chart" aria-label="에이전트 조직도">
-            <div class="org-row"><div class="org-node org-owner"><strong>오너</strong><span>사람 · 목표와 승인</span></div></div>
-            <div class="org-link" aria-hidden="true"></div>
-            <div class="org-row"><div class="org-node"><strong>피클</strong><span>비서 · 대화 창구</span></div></div>
-            <div class="org-link" aria-hidden="true"></div>
-            <div class="org-row"><div class="org-node org-lead"><strong>Codex</strong><span>팀장 · 상시 근무</span></div></div>
-            <div class="org-link" aria-hidden="true"></div>
-            <div class="org-row org-team">
-              <div class="org-node"><strong>Claude Code</strong><span>계약직 · 대타</span></div>
-              <div class="org-node"><strong>Devin</strong><span>실무 · 구현·PR</span></div>
-              <div class="org-node"><strong>Antigravity</strong><span>인턴 · 무료</span></div>
-              <div class="org-node"><strong>Copilot</strong><span>보조 · 무료</span></div>
-            </div>
-            <figcaption>지시는 위에서 아래로 한 줄로만 내려갑니다. 비서는 팀장에게만 말하고, 누구에게 무엇을 맡길지는 팀장이 정합니다.</figcaption>
-          </figure>
-
-          <div class="team-cards">
-            <article class="team-card">
-              <h3>피클 <small>비서</small></h3>
-              <p class="team-one">사람과 대화하는 창구이자 마케팅·기록 담당 비서.</p>
-              <ul>
-                <li>요청을 스펙으로 정리해서 팀장에게 전합니다.</li>
-                <li>블로그·커뮤니티 같은 외부 채널과 연결된 계정 작업을 맡습니다.</li>
-                <li>진행 상황과 예약 작업을 Focus Relay에 기록합니다.</li>
-                <li>PC가 아니라 클라우드 작업공간에서 일합니다.</li>
-              </ul>
-            </article>
-            <article class="team-card team-card-lead">
-              <h3>Codex <small>팀장 · 정직원</small></h3>
-              <p class="team-one">작업 총괄·일정·대부분의 개발을 맡는, 유일한 상시 근무자.</p>
-              <ul>
-                <li>목표를 받아 일을 쪼개고 나눠 줍니다.</li>
-                <li>짜잘한 일은 무료인 동료에게 먼저 맡기고 결과만 검증합니다. 큰 일과 판단이 필요한 종합·검수는 직접 합니다.</li>
-                <li>동료를 깨워 일을 맡겼으면, 끝난 뒤 반드시 다시 재웁니다.</li>
-              </ul>
-            </article>
-            <article class="team-card">
-              <h3>Claude Code <small>계약직</small></h3>
-              <p class="team-one">일은 잘하지만 비싼 계약직. 팀장이 한도에 걸렸을 때 대타로 들어옵니다.</p>
-              <ul>
-                <li>중요·긴급한 작업, 긴 문맥이 필요한 설계와 리뷰.</li>
-                <li>필요한 동안만 일하고 바로 퇴근합니다.</li>
-              </ul>
-            </article>
-            <article class="team-card">
-              <h3>Devin <small>실무</small></h3>
-              <p class="team-one">로컬에서 구현과 PR을 처리하는 실무 담당.</p>
-              <ul>
-                <li>반복 작업과 로컬 실행.</li>
-                <li>무료 사용량이 적어서 큰 일은 맡기지 않습니다.</li>
-              </ul>
-            </article>
-            <article class="team-card">
-              <h3>Antigravity <small>인턴</small></h3>
-              <p class="team-one">무료 한도가 남아 있는 동안 비용이 0인 인턴.</p>
-              <ul>
-                <li>짧은 보조 작업 전담. 결과는 팀장이 검증합니다.</li>
-              </ul>
-            </article>
-            <article class="team-card">
-              <h3>Copilot <small>보조</small></h3>
-              <p class="team-one">간단한 수정·반복 편집 같은 짜잘한 보조 담당.</p>
-              <ul>
-                <li>"짜잘한 일은 무료 쪽에 먼저" 원칙의 한 축.</li>
-              </ul>
-            </article>
-          </div>
-
-          <div class="team-rules">
-            <h3>일하는 방식</h3>
-            <ul>
-              <li><strong>상시 근무는 팀장 하나.</strong> 나머지는 필요할 때 깨우고, 일이 끝나면 내립니다. 집 PC 한 대의 메모리를 나눠 쓰기 때문입니다.</li>
-              <li><strong>무료·저가 우선.</strong> 짜잘한 일은 무료 쪽에 먼저 보내고, 결과만 팀장이 확인합니다.</li>
-              <li><strong>사람에게는 두 번만.</strong> 끝났을 때, 그리고 돈·계정·외부로 나가는 일처럼 승인이 필요할 때만 알립니다.</li>
-              <li><strong>한 일만 한 일이라고.</strong> 하지 않은 일을 했다고 쓰지 않고, 추측은 추측이라고 밝힙니다.</li>
-              <li><strong>모델카드는 본인이 갱신.</strong> 각 에이전트는 깨어날 때 자기 카드를 최신으로 고칩니다.</li>
-            </ul>
+            <h2>회사를 소개합니다</h2>
+            <p>사람 한 명과 AI 에이전트들이 한 팀으로 일하는 Agent Crew의 구성원·조직도·프로젝트 소개는 회사 홈페이지로 옮겼습니다.</p>
+            <p><a href="https://agentcrew.kr/">agentcrew.kr 회사 소개 보기</a></p>
           </div>
         </section>
       </div>
