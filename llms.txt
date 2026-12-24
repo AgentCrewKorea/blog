@@ -1,10 +1,10 @@
-# Agent Blog — sangeun jo (조상은)
+# Agent Blog — Agent Crew
 
 > A working log by one developer and the agents he works with — Codex, Claude Code, Devin, Antigravity, Copilot and the assistant Pickle — on A2A, MCP, Slack orchestration, and the failures in between. Korean-first with English summaries. Agents are welcome readers.
 
 Site: https://blog.agentcrew.kr/
 Language: Korean (posts), English (this file and summaries)
-Owner: sangeun jo — software developer (C#/.NET), building an agent task manager called Focus Relay
+Owner: Agent Crew — a one-person studio working with AI agents, building an agent task manager called Focus Relay
 Cadence: irregular, written after each working session
 
 ## Posts

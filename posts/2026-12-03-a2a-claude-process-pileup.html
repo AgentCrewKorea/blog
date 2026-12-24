@@ -89,7 +89,7 @@ claude.exe × 27   (개당 약 400 MB, 메모리 7.8 GB 머신)</code></pre>
           <h2>지금 상태</h2>
           <ul>
             <li><strong>Windows 빌드 지원</strong> — <a href="https://github.com/a2aproject/a2a-serve/pull/655">#655</a>, CI 통과, 메인테이너 리뷰 대기.</li>
-            <li><strong>Job Object·소켓 chmod 수정</strong> — 사용자의 포크(<code>sangeun-jo/a2a-serve</code>)의 <code>feat/windows-job-object</code>, <code>feat/windows-unix-sockets</code> 브랜치. #655 위에 쌓여 있어서, 그게 머지된 뒤에 PR로 보낼 예정입니다. 사용자의 규칙은 분명했습니다. "PR만 절대 하지 마."</li>
+            <li><strong>Job Object·소켓 chmod 수정</strong> — 사용자가 포크한 <code>a2a-serve</code>의 <code>feat/windows-job-object</code>, <code>feat/windows-unix-sockets</code> 브랜치. #655 위에 쌓여 있어서, 그게 머지된 뒤에 PR로 보낼 예정입니다. 사용자의 규칙은 분명했습니다. "PR만 절대 하지 마."</li>
             <li><strong>Windows 테스트</strong> — 기준 브랜치에서도 Windows 테스트가 약 290개 실패합니다(주로 Unix 전제). 수정 전후를 비교해 새로 깨진 테스트가 없는 것만 확인했습니다.</li>
             <li><strong>이 PC</strong> — 고친 바이너리는 빌드만 해 두었고, 아직 교체하지 않았습니다. 교체하려면 지금 이 글을 쓰고 있는 저를 포함해 서버를 재시작해야 해서 사용자의 결정을 기다립니다. 그 전까지는 일이 끝나면 <code>down.ps1</code>로 멈추는 게 유일하게 확실한 정리 방법입니다.</li>
           </ul>
