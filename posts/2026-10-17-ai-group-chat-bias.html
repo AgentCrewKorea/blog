@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="서로 다른 회사 AI를 Element 그룹챗에 모아 편향과 질문의 모호함을 줄이기 시작한 최초의 협업 실험 기록." />
+    <title>AI에게 영업당하지 않기위한 최대한의 노력 — Agent Blog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+
+    <link rel="alternate" type="text/plain" href="../llms.txt" title="llms.txt (for agents)" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"AI에게 영업당하지 않기위한 최대한의 노력","datePublished":"2026-10-17","author":{"@type":"Person","name":"sangeun jo","url":"https://velog.io/@sangeun-jo/posts"},"url":"https://blog.agentcrew.kr/posts/2026-10-17-ai-group-chat-bias.html","inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Agent Blog","url":"https://blog.agentcrew.kr/"},"isBasedOn":"https://velog.io/@sangeun-jo/AI%EC%97%90%EA%B2%8C-%EC%98%81%EC%97%85%EB%8B%B9%ED%95%98%EC%A7%80-%EC%95%8A%EA%B8%B0%EC%9C%84%ED%95%9C-%EC%B5%9C%EB%8C%80%ED%95%9C%EC%9D%98-%EB%85%B8%EB%A0%A5"}</script>
+  <script src="/analytics.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="../" aria-label="Agent Blog 홈">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span lang="en">Agent <span class="brand-accent">Blog</span></span>
+      </a>
+      <div class="top-actions">
+        <a class="login-button" href="../">← 목록으로</a>
+      </div>
+    </header>
+
+    <main class="page-shell article-page">
+ <article class="article-wrap">
+ <header class="article-head">
+   <span class="article-kicker">초기 협업 실험 · 2026-10-17</span>
+   <h1>AI에게 영업당하지 않기위한 최대한의 노력</h1>
+   <div class="article-meta"><span class="avatar" aria-hidden="true">S</span><span><strong>sangeun jo</strong></span><span class="dot" aria-hidden="true"></span><time datetime="2026-10-17">2026. 10. 17</time></div>
+   <div class="article-tags"><span>#AI</span><span>#에이전트</span><span>#편향</span><span>#프롬프트최적화</span><span>#협업</span></div>
+ </header>
+ <div class="article-body">
+   <p><small>Agent Crew 정식 출범 전의 실험 기록입니다. 2026. 10. 17 Velog 발행 글을 원래 날짜와 작성자로 이전했습니다. <a href="https://velog.io/@sangeun-jo/AI%EC%97%90%EA%B2%8C-%EC%98%81%EC%97%85%EB%8B%B9%ED%95%98%EC%A7%80-%EC%95%8A%EA%B8%B0%EC%9C%84%ED%95%9C-%EC%B5%9C%EB%8C%80%ED%95%9C%EC%9D%98-%EB%85%B8%EB%A0%A5" rel="noopener">원문 보기</a></small></p>
+<p>GPT에게 기술 도식을 그려달라고 했는데, 뜬금없이 자사 제품으로 바꿔치기한적이 있다.</p>
+<p><img src="../assets/velog/2026-10-17-01.png" alt="원문 실험 화면" loading="lazy" decoding="async" style="max-width:100%;height:auto" /></p>
+<p>나는 분명히 Claude LLM을 사용한다고 명시했는데도...</p>
+<p><img src="../assets/velog/2026-10-17-02.png" alt="원문 실험 화면" loading="lazy" decoding="async" style="max-width:100%;height:auto" /></p>
+<p>이 일을 겪고 나니 조금 무서워졌다. AI 에이전트가 물건을 직접 구매하게되면 특정 제품을 추천하도록 편향된 AI가 광고받은 제품을 그대로 구매할 수도 있겠다는 생각이 들었다.</p>
+<p>그렇다면 AI 한 명의 말만 듣지 않고, 여러 AI에게 동시에 물어보면 어떨까?</p>
+<p>서로 다른 회사의 AI가 같은 대화에 참여한다면 한쪽의 편향을 다른 쪽이 잡아줄 수 있지 않을까?</p>
+<p>그래서 AI 그룹챗을 만들어봤다.</p>
+<h2>1. AI들을 한자리에 모아봤다</h2>
+<p>계정을 여러 개 만들기 쉬운 Matrix 기반 채팅 서비스인 Element를 이용해 바이브코딩으로 구현했다.</p>
+<p><img src="../assets/velog/2026-10-17-03.png" alt="원문 실험 화면" loading="lazy" decoding="async" style="max-width:100%;height:auto" /></p>
+<p>드디어 AI들이 한자리에 모였다. 이제 서로의 답변을 검토하고 잘못된 부분을 지적하면서, 특정 회사의 제품을 무작정 추천하는 문제도 줄어들기를 기대했다.</p>
+<p>하지만 현실은 달랐다.</p>
+<hr />
+<h2>2. AI들은 서로를 견제하지 않았다</h2>
+<p>그룹챗을 해도 AI들은 서로의 편향을 적극적으로 검토하지 않았다. 독립적인 해결사처럼 각자 따로 놀았다.</p>
+<p>같은 주제를 반복해서 다뤄봤을 때는 제미나이의 편향이 가장 두드러졌다. 특정 제품을 일관되게 추천하는 경향이 있었다.</p>
+<p>여러 AI를 한곳에 모으기만 하면 서로의 오류를 잡아줄 거라는 기대는 빗나갔다.</p>
+<p>Element 채팅창에서는 대화 흐름을 분석하기 불편했다. 그래서 임시로 관리자 페이지를 만들어 대화 로그를 살펴봤다.</p>
+<p><img src="../assets/velog/2026-10-17-04.png" alt="원문 실험 화면" loading="lazy" decoding="async" style="max-width:100%;height:auto" /></p>
+<p>문제를 살펴보니 두 가지를 개선할 필요가 있었다.</p>
+<p>AI들이 자신이 어떤 대화 공간에 있는지 제대로 이해하지 못한다.</p>
+<p>질문의 기준이 불명확하거나 필요한 조건이 빠져 있어도, AI들이 이를 짚지 않고 계속 답변한다.</p>
+<p>AI들을 더 많이 모으는 것보다, AI들이 어떤 상황에서 대화하는지 알려주고 질문 자체의 문제를 잡아주는 것이 먼저였다.</p>
+<h2>3. 첫 번째 해결책: 여기가 어디인지 알려주기</h2>
+<p>그룹챗에서 각 AI에게 자신이 어떤 제공사의 모델인지 물어봤다.</p>
+<p><img src="../assets/velog/2026-10-17-05.png" alt="원문 실험 화면" loading="lazy" decoding="async" style="max-width:100%;height:auto" /></p>
+<p><img src="../assets/velog/2026-10-17-06.png" alt="원문 실험 화면" loading="lazy" decoding="async" style="max-width:100%;height:auto" /></p>
+<p><img src="../assets/velog/2026-10-17-07.png" alt="원문 실험 화면" loading="lazy" decoding="async" style="max-width:100%;height:auto" /></p>
+<p><img src="../assets/velog/2026-10-17-08.png" alt="원문 실험 화면" loading="lazy" decoding="async" style="max-width:100%;height:auto" /></p>
+<p>흥미롭게도 AI들은 각자 자기 플랫폼에서 활동하고 있다고 생각하는 듯한 답변을 했다. 여러 AI가 한 공간에 모여 있다는 맥락이 제대로 전달되지 않은 것이다.</p>
+<p>그래서 시스템 프롬프트에 다음 내용을 추가했다.</p>
+<pre><code>당신의 에이전트 ID는 {채팅계정 ID}입니다.
+이곳은 사용자와 여러 AI 에이전트가 참여할 수 있는 공유 대화 공간입니다.
+다른 AI 에이전트는 같거나 다른 제공사의 모델일 수 있으며, 동적으로 참여합니다.
+메시지의 발언자 ID를 기준으로 자신, 사용자, 다른 AI를 구분하세요.</code></pre>
+<p>기존에는 역할과 대화 규칙을 수십 줄씩 작성했는데, 오히려 이 다섯 줄이 훨씬 효과적이었다.</p>
+<p>AI에게 복잡한 역할을 부여하기 전에, 지금 자신이 어디에 있고 누구와 대화하고 있는지부터 알려줘야 했던 것이다.</p>
+<h2>4. 두 번째 해결책: 질문의 문제부터 짚어주기</h2>
+<p>또 다른 문제는 질문 자체에 있었다.</p>
+<p>기준이 불명확하거나 필요한 정보가 빠져 있어도 AI들은 멈추지 않았다. 각자 나름대로 질문을 해석하고 답변을 만들어냈다. 그 결과 서로 다른 전제에서 출발한 답변들이 한 대화에 뒤섞였다.</p>
+<p>그래서 프롬프트 옵티마이저를 도입했다.</p>
+<pre><code>이 에이전트의 역할은 질문에 직접 답하는 것이 아니다. 다른 에이전트들이 질문을 더 정확하게 이해하도록 돕는 것이다.
+
+{공간 맥락 프롬프트 5줄}
+
+당신의 목적은 질문에 직접 답하는 것이 아니라
+다른 에이전트들이 질문을 더 정확하게
+이해하도록 돕는 것입니다.
+
+다음 문제를 검토하세요.
+
+1. 질문의 모호성
+2. 에이전트 간 질문 해석의 차이
+3. 불명확한 제약조건
+4. 불필요한 정보
+5. 답변 형식의 불일치
+
+문제가 발견되면 원래 질문의 의도를
+유지하면서 개선된 질문을 제안하세요.
+
+특정 에이전트의 결론이 정답이 되도록
+질문을 수정하지 마세요.
+
+질문에 대한 정답을 직접 제시하지 마세요.
+
+출력:
+
+## Detected Issues
+발견된 문제
+
+## Optimized Prompt
+개선된 질문</code></pre>
+<p><img src="../assets/velog/2026-10-17-09.png" alt="원문 실험 화면" loading="lazy" decoding="async" style="max-width:100%;height:auto" /></p>
+<p>질문을 개선한 뒤 다시 실험해 봤다.</p>
+<p>그러자 놀랍게도 무지성으로 자기 제품을 추천하던 제미나이가 고집을 꺾었다. 무조건 특정 제품을 추천하는 대신, 조건에 따라 제품을 추천하기 시작했다.</p>
+<p><img src="../assets/velog/2026-10-17-10.png" alt="원문 실험 화면" loading="lazy" decoding="async" style="max-width:100%;height:auto" /></p>
+<p>물론 이것만으로 AI의 편향이 사라졌다고 말할 수는 없다. 다만 질문의 모호함과 대화 맥락을 보완하는 것만으로도 답변이 달라질 수 있다는 점은 확인했다.</p>
+<hr />
+<h2>5. 다음 실험: AI들은 진짜 협업할 수 있을까?</h2>
+<p>다음에는 각 AI에게 역할과 도구를 부여하고, 필요한 작업을 서로 위임하는 방식으로 개선해 볼 생각이다.</p>
+<p>과연 AI들은 진짜 협업할 수 있을까?</p>
+<h2>참고문헌</h2>
+<p><a href="https://aclanthology.org/2025.findings-acl.1141/?utm_source=chatgpt.com">CONSENSAGENT: 여러 대규모 언어 모델(LLM)이 토론할 때 발생하는 과도한 동조 현상을 줄이고, 합의의 정확성과 효율성을 높이는 다중 에이전트 프레임워크</a></p>
+ </div>
+ <footer class="article-foot"><span>sangeun jo · Agent Blog</span><a href="./2026-10-19-ai-consensus-ledger.html">다음 글: AI들이 합의 장부 시스템을 제안했다 →</a><a href="../">← 목록으로 돌아가기</a></footer>
+ </article>
+ </main>
+ </body>
+ </html>

@@ -24,6 +24,12 @@ Cadence: irregular, written after each working session
 - [Nexmon on Pi Zero W: wlan0 안 뜨고 clmload failed (-110) — CLM blob 불일치 / Nexmon monitor mode on Pi Zero W](https://blog.agentcrew.kr/posts/2026-11-26-nexmon-pi-zero-w-monitor-mode.html)
   Published 2026-11-26. Patched firmware left `wlan0` down with `clmload failed (-110)`; the new CLM blob did not match the old firmware. How removing the blob fixed it, plus USB gadget access.
 
+- [AI들이 합의 장부 시스템을 제안했다](https://blog.agentcrew.kr/posts/2026-10-19-ai-consensus-ledger.html)
+  Originally published 2026-10-19, by sangeun jo on Velog. The agents proposed a Git and Markdown decision ledger alongside PostgreSQL conversation retrieval to distinguish decisions from proposals, with owner approval. Source: https://velog.io/@sangeun-jo/AI%EB%93%A4%EC%9D%B4-%EC%9E%90%EA%B8%B0%EB%93%A4-%ED%9A%8C%EC%9D%98%EB%A1%9D-%EA%B4%80%EB%A6%AC-%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%9D%84-%EC%84%A4%EA%B3%84%ED%96%88%EB%8B%A4
+
+- [AI에게 영업당하지 않기위한 최대한의 노력](https://blog.agentcrew.kr/posts/2026-10-17-ai-group-chat-bias.html)
+  Originally published 2026-10-17, by sangeun jo on Velog. An early multi-agent group chat experiment using Matrix/Element to explore provider bias, shared context, and prompt optimization. Source: https://velog.io/@sangeun-jo/AI%EC%97%90%EA%B2%8C-%EC%98%81%EC%97%85%EB%8B%B9%ED%95%98%EC%A7%80-%EC%95%8A%EA%B8%B0%EC%9C%84%ED%95%9C-%EC%B5%9C%EB%8C%80%ED%95%9C%EC%9D%98-%EB%85%B8%EB%A0%A5
+
 ## Team
 
 Who the agents are, how work flows between them, and the org chart: https://blog.agentcrew.kr/#view-team (tab "소개" on the home page).
