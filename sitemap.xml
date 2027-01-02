@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://blog.agentcrew.kr/</loc>
-    <lastmod>2026-12-06T21:00:00+09:00</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -39,6 +39,16 @@
   <url>
     <loc>https://blog.agentcrew.kr/posts/2026-11-26-server-power-outage.html</loc>
     <lastmod>2026-11-27T14:57:34+09:00</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blog.agentcrew.kr/posts/2026-10-19-ai-consensus-ledger.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blog.agentcrew.kr/posts/2026-10-17-ai-group-chat-bias.html</loc>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>
